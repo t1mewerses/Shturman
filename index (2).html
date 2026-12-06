@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet"><title>ШТУРМАН · Что-если</title>
+<style>
+:root{--bg:#08111f;--pn:#0f1b30;--ink:#e6f1f5;--mut:#7f97a8;--ac:#2de2cf;--ln:#1f3a52;--rd:#ff6b6b;--gd:#f5c542;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{margin:0;font:800 1.5rem/1 system-ui;letter-spacing:.04em}
+#sc{font:600 .85rem ui-monospace,monospace;border:1px solid var(--ln);border-radius:20px;padding:4px 12px;color:var(--ac)}
+.lb{font:700 .75rem ui-monospace,monospace;letter-spacing:.08em;color:var(--ac)}
+.mn{display:flex;gap:12px;align-items:center;border-left:3px solid var(--ac);background:var(--pn);padding:10px 12px;margin:14px 0;border-radius:0 8px 8px 0}
+.mn small{display:block;font:700 .7rem ui-monospace,monospace;color:var(--ac);letter-spacing:.08em}
+.orb{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#000 0 14%,var(--ac) 16% 55%,transparent 60%);box-shadow:0 0 18px var(--ac)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:600 .8rem ui-monospace,monospace;border:1px solid var(--ln);background:transparent;color:var(--mut);border-radius:20px;padding:5px 12px;cursor:pointer}
+.tab.on{border:2px solid var(--ac);color:var(--ac)}.tab.ok{color:#3ddc84}.tab:disabled{opacity:.45;cursor:default}
+.cd{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-top:10px}
+h2{margin:2px 0 6px;font:800 1.45rem/1.2 system-ui}
+.sh{border-collapse:collapse;font:14px ui-monospace,Consolas,monospace;min-width:100%}.ov{overflow-x:auto;margin:8px 0}
+.sh th,.sh td{border:1px solid var(--ln);padding:4px 10px;white-space:nowrap;text-align:left}.sh th{color:var(--mut);font-weight:400}
+.sh td.q{outline:2px solid var(--ac);outline-offset:-2px;color:var(--ac)}
+.cm{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:6px;font:14px ui-monospace,Consolas,monospace;margin:8px 0}
+.ln{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:5px 8px;border-radius:4px;cursor:pointer}
+.ln:hover,.ln.s{background:var(--ln)}.ln.bd{outline:1px solid var(--rd)}
+.bl,.qq{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.qq{min-height:48px;border:1px dashed var(--ac);border-radius:8px;padding:8px;align-items:center}
+.b{font:600 .9rem ui-monospace,Consolas,monospace;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 11px;cursor:pointer}
+.b:focus-visible,.ln:focus-visible,input:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.b.p{background:var(--ac);color:#04121a;border-color:var(--ac)}.b.r{border-color:var(--rd);color:var(--rd)}.b.on{border-color:var(--ac);color:var(--ac)}
+.ct{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+input,textarea{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:8px;width:100%;max-width:260px}textarea{max-width:none;min-height:70px}
+.hn{border-left:3px solid var(--ac);padding:2px 10px;margin:8px 0;color:var(--mut)}.hn b{color:var(--ac)}
+.f{margin:10px 0 0;font-weight:600}.f.ok{color:#3ddc84}.f.no{color:var(--rd)}
+.cert{border:2px solid var(--gd);outline:1px solid var(--gd);outline-offset:-8px;background:var(--pn);text-align:center;padding:30px 16px;margin-top:14px}
+.cert .lb{color:var(--gd)}.cert h2{font-size:2.2rem;letter-spacing:.06em}
+.nm{font:800 clamp(1.6rem,6vw,2.4rem)/1.2 system-ui;color:var(--gd);margin:8px 0}.rk{font:800 1.5rem system-ui;color:var(--gd)}
+.st{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:14px 0;font:600 1rem ui-monospace,monospace}.st b{color:var(--gd)}
+.ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px;margin-top:18px;font:12px ui-monospace,monospace;text-align:left}
+
+body{background:#050b17}
+h1,h2,.nm,.rk,.cert h2{font-family:Unbounded,system-ui,sans-serif}
+h1{font-size:1.5rem;text-shadow:0 0 14px rgba(45,226,207,.6);animation:gl 7s infinite}
+h1 svg{filter:drop-shadow(0 0 6px #2de2cf)}
+h2{font-size:1.3rem;letter-spacing:-.01em}
+.lb,.b,#sc,.tab,.mn small,.f,.sh{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.w{position:relative;z-index:1}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{background:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent 60%),radial-gradient(1px 1px at 68% 8%,#9ff,transparent 60%),radial-gradient(1.4px 1.4px at 85% 42%,#fff,transparent 60%),radial-gradient(1px 1px at 30% 70%,#cff,transparent 60%),radial-gradient(1.2px 1.2px at 52% 90%,#fff,transparent 60%),radial-gradient(700px 400px at 85% -5%,rgba(45,226,207,.2),transparent),radial-gradient(600px 500px at 0 100%,rgba(90,80,255,.2),transparent);background-size:300px 300px,300px 300px,300px 300px,300px 300px,300px 300px,auto,auto;animation:dr 70s linear infinite}
+body::after{z-index:60;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);animation:flk 7s steps(1) infinite}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.cd{background:linear-gradient(180deg,rgba(18,34,58,.93),rgba(8,18,34,.93));border:1px solid rgba(45,226,207,.25);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.55),inset 0 0 30px rgba(45,226,207,.05)}
+.cd::before,.cd::after{content:"";position:absolute;width:24px;height:24px;border:3px solid var(--ac);pointer-events:none;filter:drop-shadow(0 0 6px var(--ac))}
+.cd::before{left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.cd::after{right:-2px;bottom:-2px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.cd{position:relative}
+.cd.ok{animation:okf .8s}.cd.no{animation:shk .4s,nof .6s}
+.orb{position:relative;width:54px;height:54px;background:radial-gradient(circle,#9ffff4 0,var(--ac) 40%,#0a6a70 74%,transparent 78%);box-shadow:0 0 24px var(--ac),0 0 60px rgba(45,226,207,.35);animation:pl 3s ease-in-out infinite}
+.orb::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px dashed var(--ac);animation:sp 12s linear infinite}
+.orb b{position:absolute;left:50%;top:50%;width:11px;height:22px;margin:-11px 0 0 -5.5px;border-radius:50%;background:#02070d;transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px));box-shadow:0 0 6px #000}
+.mn{background:linear-gradient(90deg,rgba(45,226,207,.1),rgba(15,27,48,.9))}
+#mt.ty::after{content:"▍";color:var(--ac);animation:bl 1s steps(1) infinite}
+.b{transition:.15s}.b:hover:not(:disabled){border-color:var(--ac);box-shadow:0 0 14px rgba(45,226,207,.5);transform:translateY(-1px)}
+.b.p{box-shadow:0 0 18px rgba(45,226,207,.55)}.tab.on{box-shadow:0 0 14px rgba(45,226,207,.45)}
+.qq{background:rgba(45,226,207,.04)}
+.pg{display:flex;gap:4px;margin:6px 0 0}.pg i{flex:1;height:8px;border-radius:2px;background:var(--ln)}
+.pg i.on{background:var(--ac);box-shadow:0 0 8px var(--ac)}.pg i.sk{background:#7a3b45}
+#pg{margin-top:12px}
+.bn{font:700 .8rem "JetBrains Mono",monospace;color:var(--ac);letter-spacing:.12em;text-align:center;border-top:1px solid var(--ac);border-bottom:1px solid var(--ac);padding:7px;margin-top:12px;max-height:44px;overflow:hidden;animation:bn 2.8s forwards;text-shadow:0 0 8px var(--ac)}
+.cert{overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(245,197,66,.18),transparent 60%),#0a1530;box-shadow:0 0 50px rgba(245,197,66,.28);border-radius:6px;animation:ci .9s both}
+.cert::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-100px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:sn 4.5s ease-in-out infinite}
+.cert{position:relative}.cert .nm{text-shadow:0 0 20px rgba(245,197,66,.6)}.cert .rk{text-shadow:0 0 16px rgba(245,197,66,.5)}
+.seal{flex:none;width:64px;height:64px;border-radius:50%;border:2px dotted var(--gd);position:relative;animation:sp 18s linear infinite;box-shadow:0 0 14px rgba(245,197,66,.5)}
+.seal::after{content:"";position:absolute;inset:16px;background:var(--gd);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.ft{align-items:center}
+@keyframes dr{to{background-position:0 300px,0 300px,0 300px,0 300px,0 300px,0 0,0 0}}
+@keyframes flk{0%,96%,100%{opacity:1}97%{opacity:.6}}
+@keyframes gl{0%,93%,100%{transform:none}94%{transform:translate(-3px,0);text-shadow:3px 0 #f0f,-3px 0 #0ff}96%{transform:translate(3px,0);text-shadow:-3px 0 #f0f,3px 0 #0ff}}
+@keyframes pl{50%{transform:scale(1.07);box-shadow:0 0 34px var(--ac),0 0 80px rgba(45,226,207,.45)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes bl{50%{opacity:0}}
+@keyframes okf{30%{box-shadow:0 0 0 2px #3ddc84,0 0 50px rgba(61,220,132,.6)}}
+@keyframes nof{30%{box-shadow:0 0 0 2px var(--rd),0 0 40px rgba(255,107,107,.5)}}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes bn{0%{opacity:0;letter-spacing:.5em}15%{opacity:1;letter-spacing:.12em}80%{opacity:1}100%{opacity:0;max-height:0;padding:0;margin:0;border-width:0}}
+@keyframes ci{from{opacity:0;transform:scale(.92)}}
+@keyframes sn{60%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lk{opacity:.45}.sc2{margin-top:12px}.b:disabled{opacity:.5;cursor:default}.b.on:disabled{opacity:.9}
+
+.nv{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin-top:10px}
+.nb{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:600 .75rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:10px 10px;cursor:pointer}
+.nb.on{color:var(--ac);border-color:var(--ac);text-shadow:0 0 8px var(--ac)}
+.is{font:800 5rem/1 Unbounded,system-ui;color:var(--ac);text-shadow:0 0 28px var(--ac)}
+.rkb{display:inline-block;border:1px solid var(--ln);border-radius:14px 0 14px 0;padding:8px 16px;font:800 1.3rem Unbounded,system-ui;margin:8px 0}
+.hr{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:.9rem}
+.pp{flex:none}.pp i{display:inline-block;width:14px;height:8px;margin-left:3px;border-radius:2px;background:var(--ln)}.pp i.on{background:var(--gd);box-shadow:0 0 6px var(--gd)}
+.qrb{background:#fff;display:inline-block;padding:10px;border-radius:8px;margin:8px 0;min-width:210px;min-height:210px;color:#04121a}
+.qrb img{display:block}
+.me p,.me li{max-width:62ch}
+
+.hh{font:800 clamp(2.6rem,14vw,5rem)/1 Unbounded,system-ui;text-shadow:0 0 30px rgba(45,226,207,.5);margin:26px 0 6px}
+.hs{font:600 clamp(1.2rem,6vw,1.8rem) Unbounded,system-ui;color:var(--ac)}
+.tg{display:inline-block;border-left:4px solid var(--ac);background:rgba(45,226,207,.08);padding:10px 14px;font:600 .85rem "JetBrains Mono",monospace;letter-spacing:.14em;margin:16px 0}
+.hp{font-size:1.05rem;max-width:60ch}
+.reg{border-left:3px solid var(--ac);background:rgba(15,27,48,.85);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:14px}
+.stp{background:rgba(15,27,48,.85);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.stp p{margin:4px 0 0;color:var(--mut)}.sn{font:800 2.6rem/1 Unbounded,system-ui;color:var(--ac);text-shadow:0 0 18px rgba(45,226,207,.5)}
+.chv{text-align:center;color:var(--ac);line-height:1;padding:4px 0}
+.wm{position:absolute;right:14px;top:6px;font:800 3.4rem/1 Unbounded,system-ui;color:rgba(45,226,207,.13);font-style:normal;pointer-events:none}
+.lk{opacity:.8;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 12px,transparent 12px 24px),linear-gradient(180deg,rgba(18,34,58,.93),rgba(8,18,34,.93))}
+.scd h2{margin-top:6px}
+
+.w{padding-top:34px}
+#sn{position:fixed;inset:0;pointer-events:none;z-index:0}
+.gl{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:30px;overflow:hidden;pointer-events:none;z-index:2;opacity:.85}
+.gl svg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.gl g{opacity:.9;filter:drop-shadow(0 0 3px currentColor);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.4}50%{opacity:1}}
+
+.swl{display:flex;align-items:center;gap:12px;margin:10px 0;cursor:pointer;font-weight:600}
+.swl input{position:absolute;opacity:0;width:1px;height:1px}
+.swl .tr{flex:none;width:48px;height:26px;border-radius:13px;background:var(--ln);position:relative;transition:.2s}
+.swl .tr i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.swl input:checked+.tr{background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.swl input:checked+.tr i{transform:translateX(22px)}
+.swl input:focus-visible+.tr{outline:3px solid var(--ac);outline-offset:2px}
+.swh{margin:0 0 8px;color:var(--mut);font-size:.85rem}
+
+.lk{opacity:1;background:linear-gradient(160deg,rgba(170,225,255,.22),rgba(40,90,150,.2) 45%,rgba(190,240,255,.2)),linear-gradient(180deg,rgba(14,30,52,.95),rgba(8,18,34,.95));border-color:rgba(170,230,255,.6);box-shadow:inset 0 0 34px rgba(190,235,255,.3),inset 0 0 2px rgba(255,255,255,.7),0 0 22px rgba(120,200,255,.25)}
+.lk h2{color:#d6f1ff}
+.lk::before{left:0;right:0;top:0;width:auto;height:24px;border:0;border-radius:14px 14px 0 0;filter:none;background:linear-gradient(#f2fcff,#a5dcf7 80%,rgba(165,220,247,.5));opacity:.9;clip-path:polygon(0 0,100% 0,100% 20%,96% 70%,92% 25%,88% 100%,84% 30%,79% 60%,74% 20%,69% 85%,64% 25%,58% 55%,53% 20%,47% 100%,42% 30%,37% 65%,31% 20%,26% 90%,21% 25%,15% 60%,10% 20%,5% 75%,0 25%)}
+.lk::after{left:auto;top:auto;right:0;bottom:0;width:60%;height:55%;border:0;border-radius:0 0 14px 0;filter:none;background:radial-gradient(circle at 100% 100%,rgba(225,247,255,.5),transparent 70%)}
+.ice{position:absolute;inset:0;border-radius:14px;pointer-events:none;overflow:hidden}
+.ice::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);background-size:250% 100%;animation:ish 5s ease-in-out infinite}
+.ice::after{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 62%,#fff,transparent),radial-gradient(1px 1px at 46% 82%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff,transparent);animation:tw 2.4s ease-in-out infinite}
+.thaw{animation:thaw 1.1s ease-out}
+@keyframes ish{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes thaw{0%{box-shadow:0 0 44px rgba(170,235,255,.9);filter:brightness(1.5) saturate(.6)}100%{box-shadow:none;filter:none}}
+
+.glc{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 7px rgba(110,205,255,.7)) drop-shadow(0 4px 6px rgba(0,20,50,.55))}
+.gb{position:absolute;display:block}
+.gb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 58%);background-size:260% 100%;animation:ish 6s ease-in-out infinite}
+.gb.a{left:-14px;bottom:0;width:30px;height:60%;background:linear-gradient(135deg,#effcff 0 16%,#a6e1fa 16% 38%,#55b2e0 38% 60%,#2b84c4 60% 80%,#1a5f9a 80%);clip-path:polygon(60% 0,100% 10%,88% 28%,100% 46%,80% 70%,100% 100%,0 100%,0 38%,34% 20%)}
+.gb.b{right:-14px;bottom:6%;width:28px;height:56%;background:linear-gradient(225deg,#effcff 0 14%,#9fdcf6 14% 36%,#4aa8da 36% 58%,#2678b8 58% 80%,#17568f 80%);clip-path:polygon(40% 0,0 12%,14% 32%,0 54%,22% 78%,0 100%,100% 100%,100% 34%,66% 18%)}
+.gb.c{left:-11px;top:32px;width:22px;height:16%;background:linear-gradient(160deg,#e6faff 0 30%,#79c9ee 30% 65%,#2f8cc9 65%);clip-path:polygon(50% 0,100% 30%,70% 55%,100% 100%,0 100%,0 40%)}
+.gb.d{right:-11px;top:30px;width:20px;height:18%;background:linear-gradient(200deg,#e6faff 0 28%,#85cff0 28% 62%,#2c86c4 62%);clip-path:polygon(50% 0,0 35%,30% 60%,0 100%,100% 100%,100% 40%)}
+.wv{position:absolute;left:0;right:0;bottom:0;height:14px;background:radial-gradient(circle at 10px 0,transparent 9px,rgba(70,150,210,.4) 10px) 0 0/20px 14px repeat-x}
+
+.lk::before{display:none}
+.glc{filter:drop-shadow(0 0 4px rgba(110,205,255,.55)) drop-shadow(0 2px 4px rgba(0,20,50,.5))}
+.gb.a{left:-4px;width:24px;height:55%}
+.gb.b{right:-4px;width:22px;height:50%;bottom:8%}
+.gb.c{left:-3px;top:16px;width:16px;height:15%}
+.gb.d{right:-3px;top:18px;width:15px;height:17%}
+
+.lk.melting::before{display:block;content:"";left:0;top:0;right:0;bottom:0;width:auto;height:auto;border:0;border-radius:14px;filter:none;clip-path:none;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0L92 30L108 50L96 75L104 100M92 30L60 42L40 70M108 50L140 58L165 85M60 42L30 38M140 58L175 48' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:crk 1.5s forwards}
+.melting{animation:mshake .35s 4}
+.melting .gb{transform-origin:50% 100%;animation:gmelt 1.5s ease-in forwards}
+.melting .ice{animation:ifade 1.5s ease-in forwards}
+.melting .wv{animation:ifade 1.5s ease-in forwards}
+@keyframes crk{0%{opacity:0}20%{opacity:1}100%{opacity:.15}}
+@keyframes mshake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes gmelt{to{transform:translateY(18px) scaleY(.12);opacity:0}}
+@keyframes ifade{to{opacity:0}}
+
+.ac{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;font:inherit}
+.ac:hover:not(:disabled){border-color:var(--ac)}.ac.on{border-color:var(--ac);box-shadow:0 0 14px rgba(45,226,207,.35)}.ac:disabled{opacity:.9;cursor:default}
+.ac:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.an{flex:none;width:36px;height:36px;border:1px solid var(--ac);border-radius:8px;display:grid;place-items:center;color:var(--ac);font:700 1rem "JetBrains Mono",monospace}
+.ac b{display:block}.ak{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;word-break:break-all}
+.nt{margin:8px 0 0;padding-left:20px;color:var(--mut)}.nt li{margin:6px 0}.nt b{color:var(--ink)}
+.rl{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.rt{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--ac);border-radius:14px;background:var(--bg);padding:12px 14px}
+.rn{font:600 1rem/1.35 "JetBrains Mono",ui-monospace,monospace}
+.ra{flex:none;display:flex;flex-direction:column;gap:4px}.ra .b{padding:4px 14px;font-size:.8rem}
+#a{max-width:340px}
+.rt[draggable=true]{cursor:grab;-webkit-user-select:none;user-select:none}.rt.dr{opacity:.4}.rt.dg{outline:2px dashed var(--ac);outline-offset:3px}
+</style></head><body><div class="w">
+<div class="top"><h1><svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:-5px;margin-right:8px"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#2de2cf" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#2de2cf"/></svg>ШТУРМАН</h1><span><button class="b" id="mb" hidden onclick="view('g');menu()">☰ Меню</button> <span id="sc"></span></span></div><nav class="nv" id="nv"></nav>
+<div id="pg" hidden></div><div id="st"><div class="hero"><div class="hh">ШТУРМАН</div><div class="hs">Протокол Наставника</div><div class="tg">ИИ, КОТОРЫЙ НЕ РЕШАЕТ ЗА ТЕБЯ</div><p class="hp">Орбитальная станция получила критические повреждения, и ты — единственный инженер на борту, способный вернуть её системы в строй. ШТУРМАН, бортовой ИИ, поможет подсказками, но по протоколу наставника никогда не решит задачу за тебя.</p></div>
+<div class="reg"><div class="lb">О МИССИИ</div>
+<p style="margin:8px 0">Тема занятия — анализ «что-если» в Excel: подбор параметра, диспетчер сценариев, таблица данных, финансовые расчёты и формулы со ссылками. Станция состоит из 6 секторов по 3 задания.</p>
+<ul class="nt">
+<li><b>18 заданий</b>, по 3 в секторе, и в каждом секторе свой тип: расстановка плашек, конструктор действий, выбор ответа, ввод ответа и формул, поиск ошибки, аудит ИИ.</li>
+<li><b>Сектора открываются по порядку.</b> Следующий оттаивает, когда пройден предыдущий.</li>
+<li><b>Баллы:</b> 100 за решение без помощи, −10 за каждую подсказку, −10 за каждую ошибку (все ошибки в задании вместе не больше −50). Пропуск даёт 0. Итог: сумма из 1800 баллов и оценка.</li>
+<li><b>В конце</b> ты получишь сертификат со званием от Кадета до Адмирала сценариев, по индексу самостоятельности.</li>
+</ul></div>
+<div class="reg"><div class="lb">ЗАПИСЬ В ГРУППУ</div><p id="tn" style="margin:8px 0"></p><p style="color:var(--mut);margin:0 0 8px">Введи фамилию, имя и группу как в журнале, чтобы преподаватель узнал твой результат. Каждое решение и подсказка попадут в итог, который можно показать преподавателю по QR-коду.</p><div class="lb" id="jn" style="margin:6px 0"></div><div class="ct" style="margin:6px 0 0"><input id="fam" placeholder="Фамилия" maxlength="20" aria-label="Фамилия"><input id="nm" placeholder="Имя" maxlength="15" aria-label="Имя"><input id="gp" placeholder="Группа" maxlength="12" aria-label="Группа" style="max-width:130px"><button class="b p" onclick="start()">Начать миссию</button></div>
+<p class="swh" style="margin:12px 0 0">Прогресс не сохраняется: не закрывай и не обновляй страницу до конца миссии. Результат никуда не отправляется сам, его показываешь ты, по QR-коду.</p></div>
+<div class="lb" style="margin:26px 0 8px">КАК ЭТО РАБОТАЕТ</div>
+<div class="stp"><div class="sn">01</div><b>Решаешь сам</b><p>Читаешь условие и пробуешь решить без помощи. Самостоятельный ответ стоит дороже всего.</p></div><div class="chv"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M2 2l11 10L24 2" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+<div class="stp"><div class="sn">02</div><b>Берёшь подсказку, если застрял</b><p>Четыре ступени: вопрос, фокус, аналог, каркас. Чем глубже подсказка, тем меньше баллов.</p></div><div class="chv"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M2 2l11 10L24 2" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+<div class="stp"><div class="sn">03</div><b>Проверяешь ИИ</b><p>В заданиях «Аудит ИИ» ШТУРМАН ошибается уверенно. Найди неверное решение и объясни, почему оно неверно.</p></div>
+<div class="lb" style="margin:26px 0 0">СХЕМА СТАНЦИИ · 6 СЕКТОРОВ</div><div id="lsw"></div><div id="lmap"></div></div>
+<div id="gm" hidden></div><div id="jr" hidden></div><div id="me" hidden></div><div id="tc" hidden></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var Q=new URLSearchParams(location.search),J=Q.get('join')||'',V='g',LS={g:function(k){try{return localStorage.getItem(k)}catch(e){return null}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var PW=10,PM=50;var SEC=[{n:'РЕАКТОР',m:'Реактор перегрелся. Плашки перемешаны: расставь шаги в правильном порядке.'},{n:'СКЛАД',m:'Склад держится на сценариях. Собери порядок действий из блоков, лишние блоки отбрасывай.'},{n:'СВЯЗЬ',m:'Связь работает на проверке знаний. Выбирай верный ответ и не доверяй первому впечатлению.'},{n:'ФИНАНСЫ',m:'Бюджет станции. Считай и вводи формулы сам, а я проверю.'},{n:'МОДЕЛЬ',m:'Расчётный отсек. Найди строку с ошибкой и выбери исправление. Я снова уверен в себе, проверяй.'},{n:'РУБКА',m:'Командная рубка. Последние проверки: найди ошибки ИИ и закрой миссию.'}];
+var TY={r:'РАССТАНОВКА',n:'ВВОД ОТВЕТА',o:'КОНСТРУКТОР',e:'ПОИСК ОШИБКИ',a:'АУДИТ ИИ',c:'ВЫБОР ОТВЕТА'};
+var H2=['Показатель','Значение'];
+var K=[
+{t:'r',ti:'Порядок подбора параметра',tx:'Занятие №14: инструмент «Подбор параметра». Плашки перемешаны. Расставьте шаги в правильном порядке, от начала до конца.',q:['Начало','Указать целевую ячейку с формулой','Задать нужное значение цели','Выбрать изменяемую ячейку (параметр)','Запустить подбор параметра','Проверить найденный параметр','Конец'],h:'Что обычно стоит первым и последним в алгоритме?|В диалоге «Подбор параметра» три поля: «Установить в ячейке», «Значение», «Изменяя значение ячейки».|Аналог: сначала выбираем, что проверяем, затем какой результат нужен, затем что будем менять.|Каркас: Начало, формула, цель, изменяемая ячейка, запуск, проверка, Конец.',w:'Сначала ячейка с формулой, затем число-цель, затем изменяемая ячейка. После запуска результат проверяют.'},
+{t:'r',ti:'Отчёт по сценариям',tx:'Занятие №14: диспетчер сценариев. Расставьте шаги создания итогового отчёта по готовым сценариям.',q:['Начало','Открыть диспетчер сценариев','Нажать «Отчёт»','Выбрать тип «Структура»','Указать ячейки результата','Нажать ОК','Конец'],h:'Отчёт строится по уже созданным сценариям.|Сначала открывают диспетчер и кнопку отчёта, потом настраивают сам отчёт.|Аналог: печать документа. Открыть меню, выбрать вид, указать, что печатать, подтвердить.|Каркас: диспетчер, «Отчёт», тип, ячейки результата, ОК.',w:'Сначала диспетчер и кнопка «Отчёт», затем тип и ячейки результата, в конце ОК.'},
+{t:'r',ti:'Подбор ставки по вкладу',tx:'Вклад 100 000 ₽ на 3 года, нужно получить 133 100 ₽. Расставьте шаги: как найти ставку подбором параметра.',q:['Начало','Записать формулу итога в B5: =B2*(1+B3)^B4','Данные → Анализ «что если» → Подбор параметра','Установить в ячейке: B5, значение: 133100','Изменяя значение ячейки: B3','Нажать ОК и прочитать ставку','Конец'],h:'Нельзя искать цель, пока нет формулы, которая её считает.|Сначала формула, потом инструмент, потом три поля диалога.|Аналог: сначала запись формулы, затем цель, затем ячейка, которую Excel будет менять.|Каркас: формула, инструмент, цель и ячейка, ОК и чтение результата.',w:'Формула, затем диалог подбора, затем результат: ставка получится 10 %.'},
+{t:'o',ti:'Диалог подбора',tx:'Соберите порядок действий для подбора параметра: в B4 формула мощности =B2*B3 (B2 = 220 В), ток в B3 нужно подобрать так, чтобы мощность стала 4 400 Вт. Есть лишние блоки.',q:['Данные → Анализ «что если»','Подбор параметра','Установить в ячейке: B4','Значение: 4400','Изменяя значение ячейки: B3','ОК'],x:['Диспетчер сценариев','Значение: B3'],h:'С какого меню начинается анализ «что если»?|Сначала выбор инструмента, потом три поля диалога.|Поля по порядку: «Установить в ячейке», «Значение», «Изменяя значение ячейки».|В «Значение» вводят число-цель, адрес ячейки там не нужен.',w:'Три поля диалога: формула, цель, изменяемая ячейка.'},
+{t:'o',ti:'Создание сценария',tx:'Соберите порядок действий для создания сценария «Оптимистичный». Есть лишние блоки.',q:['Данные → Анализ «что если»','Диспетчер сценариев','Добавить','Имя сценария: Оптимистичный','Изменяемые ячейки: B2:B4','Значения: 250; 1500; 190000','ОК'],x:['Подбор параметра','Таблица данных'],h:'Начните с меню «Что если».|Сценарий добавляют через диспетчер.|Сначала имя и изменяемые ячейки, потом значения.|Завершает всё кнопка ОК.',w:'Имя, изменяемые ячейки, затем значения для них.'},
+{t:'o',ti:'Построение таблицы данных',tx:'Соберите порядок действий для таблицы данных по цене (значения в столбце). Есть лишние блоки.',q:['Ввести цены в столбец, формулу — справа сверху','Выделить диапазон вместе с формулой','Данные → Анализ «что если»','Таблица данных','Подставлять значения по строкам в: B2','ОК'],x:['Подбор параметра','Подставлять значения по столбцам в: B2'],h:'Сначала данные, потом диапазон.|Диапазон выделяют вместе с формулой.|Дальше меню «Данные».|Значения в столбце идут в поле «по строкам в».',w:'Для значений в столбце ячейка подстановки указывается в поле «по строкам в».'},
+{t:'c',ti:'Что хранит сценарий',tx:'Что запоминает сценарий в диспетчере сценариев?',op:['Набор значений изменяемых ячеек','Результат формулы навсегда','Копию всего листа','Макрос для пересчёта'],r:0,h:'Сценарий — это именованный набор.|Он связан с изменяемыми ячейками.|Формулы при этом остаются живыми.|Хранятся входные значения, а не результаты.',w:'Сценарий хранит значения изменяемых ячеек под именем.'},
+{t:'c',ti:'Таблица данных',tx:'Для чего нужна таблица данных с одной переменной?',op:['Показать результат формулы для ряда значений одной ячейки','Найти входное значение под заданный результат','Сохранить набор значений под именем','Построить диаграмму по листу'],r:0,h:'Название подсказывает: таблица результатов.|Меняется одна входная ячейка, формула одна.|Подбор параметра и сценарии — другие инструменты.|Один вход, много значений, столбец результатов.',w:'Таблица данных считает формулу для списка значений одной ячейки.'},
+{t:'c',ti:'Какой инструмент выбрать',tx:'Нужно, чтобы Excel сам нашёл цену, при которой прибыль станет равна 120 000 ₽. Какой инструмент «что-если» это делает?',op:['Диспетчер сценариев','Таблица данных','Подбор параметра','Условное форматирование'],r:2,h:'Известен результат, нужно найти входное значение.|У нужного инструмента поля «Установить в ячейке», «Значение», «Изменяя значение ячейки».|Сценарии только хранят наборы значений, таблица данных только считает ряд.|Это подбор параметра.',w:'Результат известен, входное значение ищется автоматически: это подбор параметра.'},
+{t:'n',ti:'Формула прибыли',tx:'Цена в B2, себестоимость в B3, число чашек в B4, постоянные расходы в B5. Введите в B6 формулу прибыли: (цена − себестоимость) · чашки − расходы.',sh:[H2,[['Цена, ₽','250'],['Себестоимость, ₽','60'],['Чашек в месяц','1 200'],['Постоянные расходы, ₽','150 000'],['Прибыль, ₽','?']]],fa:['=(B2-B3)*B4-B5','=B4*(B2-B3)-B5','=B2*B4-B3*B4-B5','=B4*B2-B4*B3-B5'],h:'Из чего складывается прибыль?|Сначала разность цены и себестоимости, потом умножение на количество.|Постоянные расходы вычитаются один раз.|Формула начинается со знака «=» и использует ссылки B2, B3, B4, B5.',w:'Прибыль = (B2−B3)·B4−B5, то есть =(B2-B3)*B4-B5.'},
+{t:'n',ti:'Нужная ставка',tx:'Вклад 100 000 ₽ на 3 года. Какую годовую ставку (в %) подберёт Excel, чтобы итог стал 133 100 ₽?',sh:[H2,[['Сумма, ₽','100 000'],['Ставка','?'],['Лет','3'],['Итог, ₽','=B2*(1+B3)^B4']]],a:10,u:'%',h:'Это подбор параметра: цель известна.|Целевая B5, значение 133100, изменяемая B3.|Сначала найдите, во сколько раз вырос вклад.|(1 + r)³ = 1,331.',w:'1,1³ = 1,331, значит ставка 10 %.'},
+{t:'n',ti:'Цена для «Расширения»',tx:'Сценарий «Расширение»: 1 500 чашек, себестоимость 60 ₽, постоянные расходы 190 000 ₽. Какую цену подберёт Excel, чтобы прибыль в B6 стала 110 000 ₽?',sh:[H2,[['Цена, ₽','?'],['Себестоимость, ₽','60'],['Чашек в месяц','1 500'],['Постоянные расходы, ₽','190 000'],['Прибыль, ₽','=(B2-B3)*B4-B5']]],a:260,u:'₽',h:'Что известно, а что нужно найти?|Целевая ячейка B6, значение 110000, изменяемая B2.|Аналог: тот же подбор, что в первом секторе, но другие числа.|(Ц − 60) · 1 500 = 300 000.',w:'Ц − 60 = 200, значит Ц = 260 ₽.'},
+{t:'e',ti:'Сбой в диалоге',tx:'В B4 лежит формула мощности =B2*B3, в B3 ток. ШТУРМАН заполнил диалог, но Excel ответил: «ячейка не содержит формулу». Найдите строку с ошибкой.',ln:['Установить в ячейке: B3','Значение: 4400','Изменяя значение ячейки: B3'],b:0,fx:['Указать B4 — ячейку с формулой','Заменить 4400 на B4','Сделать изменяемой B4'],r:0,h:'Какое поле требует ячейку с формулой?|B3 — это входное значение, а не формула.|Формула мощности лежит в B4.|Первая строка должна ссылаться на B4.',w:'«Установить в ячейке» всегда указывает на ячейку с формулой.'},
+{t:'e',ti:'Сбой при сохранении сценария',tx:'Excel не сохраняет сценарий «Пессимистичный»: изменяемых ячеек три, а значений меньше. Найдите строку с ошибкой.',ln:['Имя сценария: Пессимистичный','Изменяемые ячейки: B2:B4','Значения: 180; 900'],b:2,fx:['Ввести три значения: 180; 900; 150000','Переименовать сценарий в «Базовый»','Сделать изменяемой одну ячейку B5'],r:0,h:'Сколько ячеек должно получить значения?|Диапазон B2:B4 — это три ячейки.|Каждой ячейке нужно по одному значению.|Значений должно быть столько же, сколько изменяемых ячеек.',w:'Каждой изменяемой ячейке нужно значение: три ячейки, значит три значения.'},
+{t:'e',ti:'Одинаковые значения в таблице',tx:'Цены записаны в столбец, но таблица данных показывает одно и то же число во всех строках. Найдите строку с ошибкой.',ln:['Данные → Анализ «что если» → Таблица данных','Подставлять значения по столбцам в: B2','ОК'],b:1,fx:['Указать B2 в поле «по строкам в»','Заменить B2 на ячейку с формулой','Убрать цены из столбца'],r:0,h:'Где записаны подставляемые значения: в строке или в столбце?|В диалоге два поля: «по столбцам в» и «по строкам в».|Значения идут по столбцу, а ячейка подстановки указана не в том поле.|Для значений в столбце ячейка указывается в поле «по строкам в».',w:'Для цен в столбце ячейку B2 вводят в поле «по строкам в».'},
+{t:'a',ti:'Аудит: сценарии',tx:'ШТУРМАН уверенно описывает диспетчер сценариев. Одно утверждение неверно: выберите его и объясните ошибку.',it:['Сценарий хранит значения изменяемых ячеек под своим именем.','В сценарий можно включить несколько изменяемых ячеек.','Отчёт «Структура» сам пересчитывается при смене данных.'],b:2,h:'Какое утверждение звучит слишком удобно?|Подумайте, живой ли отчёт.|Отчёт строится на момент создания.|Отчёт «Структура» — статичная таблица, её нужно создать заново.',w:'Отчёт по сценариям не обновляется сам, его строят заново.'},
+{t:'a',ti:'Аудит: инструменты',tx:'ШТУРМАН подводит итог по инструментам «что-если». Одно утверждение неверно: найдите его и объясните.',it:['Подбор параметра ищет входное значение под известный результат.','Диспетчер сценариев сравнивает несколько наборов входных данных.','Подбор параметра за один запуск меняет сразу несколько ячеек.'],b:2,h:'Вспомните поле «Изменяя значение ячейки».|Сколько адресов туда вводят?|Подбор параметра работает с одной ячейкой.|Для нескольких ячеек есть диспетчер сценариев.',w:'Подбор параметра меняет только одну ячейку; для нескольких нужны сценарии.'},
+{t:'a',lb:'Решение',ti:'Три способа найти цену',tx:'Нужно найти цену, при которой прибыль кофейни равна 120 000 ₽ (1 200 чашек, себестоимость 60 ₽, расходы 150 000 ₽). ШТУРМАН предлагает три способа. Найдите неверный и объясните.',it:['Подбор параметра: установить прибыль, значение 120000, изменяя цену.','Таблица данных: подставить ряд цен и найти строку с прибылью 120 000.','Диспетчер сценариев: создать сценарий, и он сам подберёт цену под цель.'],b:2,h:'Какой инструмент умеет искать значение под цель?|Сценарии хранят наборы значений, а не ищут.|Диспетчер ничего не подбирает сам.|Цель решают подбором параметра или перебором в таблице данных.',w:'Диспетчер сценариев только хранит и сравнивает наборы значений, цель он не ищет.'}
+];
+K.forEach(function(k){if(k.t=='o')k.p=k.q.concat(k.x).sort(function(){return Math.random()-.5});k.hs=k.h.split('|');var a=k.t=='c'?k.op:k.t=='e'?k.fx:0,z=k.t=='a'?k.it:0,u;if(a){u=a[k.r];a.sort(function(){return Math.random()-.5});k.r=a.indexOf(u)}if(z){u=z[k.b];z.sort(function(){return Math.random()-.5});k.b=z.indexOf(u)}});
+var S={n:'',i:0,sc:[],hn:[],wr:[],dn:[]},T={};
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MX=100;
+function fin(a){var n=a.reduce(function(p,c){return p+(c||0)},0),m=K.length*MX,p=Math.round(n/m*100);return{n:n,m:m,p:p,g:p>=90?5:p>=75?4:p>=60?3:2}}
+function finCard(F){return'<div class="cd" style="text-align:center"><div class="lb">ИТОГ ПО БАЛЛАМ</div><div><span class="is">'+F.n+'</span><span style="font-size:1.6rem;color:var(--mut)"> / '+F.m+'</span></div><div class="rkb"><small class="lb">ЗВАНИЕ</small> '+rk(F.p)+'</div><p style="margin:0;color:var(--mut)">'+F.p+' % от максимума. Решённое задание даёт до 100 очков, пропуск 0.</p></div>'}
+function tot(){return S.sc.reduce(function(a,b){return a+(b||0)},0)}
+function start(){S.n=($('#fam').value.trim()+' '+$('#nm').value.trim()).trim()||'Курсант';S.g=($('#gp').value||'').trim();$('#st').hidden=true;$('#gm').hidden=false;$('#pg').hidden=false;$('#mb').hidden=false;S.ul?menu():go(0)}
+function go(i){S.i=i;T={p:[],l:-1,s:-1,m:'',f:'',fc:'',an:1,bn:i%3==0&&!S.dn[i]};if(K[i].t=='r')T.r=shf(K[i].q.length);draw()}
+function shf(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);do{for(i=n-1;i>0;i--){j=Math.random()*(i+1)|0;t=a[i];a[i]=a[j];a[j]=t}}while(a.every(function(x,i){return x==i}));return a}
+var DG=-1;
+function dgs(e,j){DG=j;try{e.dataTransfer.setData('text/plain',String(j));e.dataTransfer.effectAllowed='move'}catch(x){}var t=e.currentTarget;setTimeout(function(){t.classList.add('dr')},0)}
+function dgo(e,el){e.preventDefault();var o=document.querySelector('.rt.dg');if(o&&o!==el)o.classList.remove('dg');el.classList.add('dg')}
+function dgd(e,j){e.preventDefault();var a=DG;DG=-1;if(a<0||a==j)return dge();var x=T.r.splice(a,1)[0];T.r.splice(j,0,x);T.f='';draw()}
+function dge(){DG=-1;[].slice.call(document.querySelectorAll('.rt.dg,.rt.dr')).forEach(function(e){e.classList.remove('dg','dr')})}
+function mv(j,d){var a=T.r,k=j+d;if(k<0||k>=a.length)return;var t=a[j];a[j]=a[k];a[k]=t;T.f='';draw()}
+function shuf(){T.r=shf(K[S.i].q.length);T.f='';draw()}
+function sheet(s){var L='ABCD',r='<tr><th></th>'+s[0].map(function(_,j){return'<th>'+L[j]+'</th>'}).join('')+'</tr><tr><th>1</th>'+s[0].map(function(c){return'<td><b>'+c+'</b></td>'}).join('')+'</tr>';
+s[1].forEach(function(w,j){r+='<tr><th>'+(j+2)+'</th>'+w.map(function(c){return'<td'+(c=='?'?' class="q"':'')+'>'+c+'</td>'}).join('')+'</tr>'});return'<div class="ov"><table class="sh">'+r+'</table></div>'}
+function body(k,d){var h='',i;
+if(k.sh)h+=sheet(k.sh)+(d?'':'<input id="a" inputmode="'+(k.fa?'text':'decimal')+'" placeholder="'+(k.fa?'Формула, например =B2+B3':'Ответ, '+k.u)+'" aria-label="Ответ" onkeydown="if(event.key==\'Enter\')chk()">');
+if(k.t=='o'){h+='<div class="qq">'+(d||T.p.length?(d?k.q:T.p.map(function(x){return k.p[x]})).map(function(x,j){return'<button class="b on" '+(d?'disabled ':'')+'onclick="rem('+j+')">'+x+'</button>'}).join(''):'<span class="hn" style="border:0">Нажимай на блоки ниже, чтобы собрать порядок</span>')+'</div><div class="bl">'+k.p.map(function(x,j){return T.p.indexOf(j)<0&&!d?'<button class="b" onclick="add('+j+')">'+x+'</button>':''}).join('')+'</div>'}
+if(k.t=='e'){h+='<div class="lb">ШАГ 1. НАЖМИ НА СТРОКУ, В КОТОРОЙ ОШИБКА</div><div class="cm">'+k.ln.map(function(x,j){return'<button class="ln'+(T.l==j||d&&j==k.b?' s':'')+'" '+(d?'disabled ':'')+'onclick="line('+j+')">'+(j+1)+'&nbsp; '+x+'</button>'}).join('')+'</div>';
+if(T.l==k.b&&!d)h+='<div class="lb">ШАГ 2. ВЫБЕРИ ИСПРАВЛЕНИЕ</div><div class="bl">'+k.fx.map(function(x,j){return'<button class="b" onclick="fix('+j+')">'+x+'</button>'}).join('')+'</div>'}
+if(k.t=='r'){var R=d?k.q.map(function(_,j){return j}):T.r,C=['#3ddc84','#2de2cf','#f5c542','#7db4ff'];h+='<div class="rl">'+R.map(function(x,j){return'<div class="rt"'+(d?'':' draggable="true" ondragstart="dgs(event,'+j+')" ondragover="dgo(event,this)" ondrop="dgd(event,'+j+')" ondragend="dge()"')+' style="border-color:'+C[j%4]+';color:'+C[j%4]+'"><span class="rn">'+('0'+(j+1)).slice(-2)+' · '+esc(k.q[x])+'</span>'+(d?'':'<span class="ra"><button class="b" aria-label="Выше" onclick="mv('+j+',-1)"'+(j?'':' disabled')+'>▲</button><button class="b" aria-label="Ниже" onclick="mv('+j+',1)"'+(j<R.length-1?'':' disabled')+'>▼</button></span>')+'</div>'}).join('')+'</div>'+(d?'':'<p class="swh" style="margin:0">Перетащи плашку мышкой на нужное место или нажимай ▲ и ▼.</p>')}
+if(k.t=='c')h+='<div class="bl">'+k.op.map(function(x,j){return'<button class="b'+(d&&j==k.r?' on':'')+'" '+(d?'disabled ':'')+'onclick="opt('+j+')">'+x+'</button>'}).join('')+'</div>';
+if(k.t=='a'){h+='<div class="lb" style="color:var(--rd);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>ШТУРМАН · СБОЙ ПРОТОКОЛА</span><span>УВЕРЕННОСТЬ ОТВЕТОВ: 99%</span></div><p style="color:var(--mut)">ШТУРМАН утверждает, что все решения верны. Одно из них нет. Выбери его и объясни ошибку.</p>'+k.it.map(function(x,j){return'<button class="ac'+(T.s==j||d&&j==k.b?' on':'')+'" '+(d?'disabled ':'')+'onclick="aud('+j+')"><span class="an">'+(j+1)+'</span><span><b>'+(k.lb||'Решение')+' '+(j+1)+'</b><span class="'+(k.fm?'ak':'')+'">'+esc(x)+'</span></span></button>'}).join('')+(d?'':'<div class="lb" style="margin-top:12px">ОБЪЯСНЕНИЕ (МИНИМУМ 20 СИМВОЛОВ)</div><textarea id="ex" placeholder="Что именно в этом решении неверно и почему?" aria-label="Объяснение">'+esc(T.x||'')+'</textarea>')}
+return h}
+function draw(){var i=S.i,k=K[i],g=(i/3)|0,d=S.dn[i],hc=S.hn[i]||0,
+m=T.m||(d?(S.rv?'Журнал станции. Это задание уже пройдено.':i==K.length-1?'Все сектора пройдены. Получай сертификат.':i%3==2?'Блок завершён. Возвращайся в меню.':'Задание закрыто. Дальше: «'+K[i+1].ti+'». Попробуй сначала сам.'):SEC[g].m);
+var h=(T.bn?'<div class="bn">СЕКТОР «'+SEC[g].n+'» · СВЯЗЬ УСТАНОВЛЕНА</div>':'')+'<div class="mn"><i class="orb"><b></b></i><div><small>ШТУРМАН · НАСТАВНИК</small><span id="mt">'+m+'</span></div></div><div class="tabs">'+[0,1,2].map(function(j){var n=g*3+j;return'<button class="tab'+(n==i?' on':'')+(S.dn[n]?' ok':'')+'" '+(S.dn[n]||n==i||S.ul?'':'disabled ')+'onclick="go('+n+')">Задание '+(j+1)+'/3</button>'}).join('')+'</div>';
+h+='<div class="cd '+(T.fx||'')+'"><div class="lb">СЕКТОР «'+SEC[g].n+'» · '+TY[k.t]+'</div><h2>'+k.ti+'</h2><p>'+k.tx+'</p>'+body(k,d);
+for(var j=0;j<hc;j++)h+='<div class="hn"><b>'+['Вопрос','Фокус','Аналог','Каркас'][j]+'.</b> '+k.hs[j]+'</div>';
+if(T.f)h+='<p class="f '+T.fc+'">'+T.f+'</p>';
+if(d)h+='<p class="f ok">'+(S.sc[i]?'+'+S.sc[i]+' очк. ':'Пропущено. ')+k.w+'</p><div class="ct"><button class="b p" onclick="nxt()">'+(S.rv?'← В меню':i==K.length-1?'Получить сертификат':i%3==2?'Завершить блок':'Дальше')+'</button></div>';
+else h+='<p class="swh" style="margin:10px 0 0">Сейчас за это задание: '+Math.max(10,100-10*hc-Math.min(PW*(S.wr[i]||0),PM))+' очк.</p><div class="ct">'+(k.t=='n'||k.t=='o'||k.t=='a'||k.t=='r'?'<button class="b p" onclick="chk()">Проверить</button>'+(k.t=='r'?'<button class="b" onclick="shuf()">Перемешать</button>':''):'')+(hc<4?'<button class="b" onclick="hint()">Подсказка '+(hc+1)+'/4 · −10%</button>':'')+(J?'':'<button class="b" onclick="gift()">Дай готовый ответ</button>')+'<button class="b r" onclick="skip()">Пропустить</button></div>';
+$('#gm').innerHTML=h+'</div>';$('#sc').textContent=S.n+' · '+tot()+' очк.';T.fx='';T.bn=0;if(T.an){T.an=0;ty($('#mt'),m)}
+$('#pg').innerHTML='<div class="lb">СИСТЕМЫ СТАНЦИИ: '+S.dn.filter(Boolean).length+'/18 ВОССТАНОВЛЕНО</div><div class="pg">'+K.map(function(_,j){return'<i class="'+(S.dn[j]?(S.sc[j]?'on':'sk'):'')+'"></i>'}).join('')+'</div>'}
+function hint(){S.hn[S.i]=(S.hn[S.i]||0)+1;T.m='';T.f='';draw()}
+function gift(){if((S.hn[S.i]||0)<4)S.hn[S.i]=(S.hn[S.i]||0)+1;T.m='По протоколу наставника готовых ответов не выдаю. Вот подсказка.';T.an=1;T.f='';draw()}
+function skip(){S.dn[S.i]=true;S.sc[S.i]=0;T={p:[],l:-1,s:-1,m:'',f:'',fc:'',an:1,fx:'no'};draw()}
+function pen(){return(S.wr[S.i]||0)*PW>PM?' Штраф за ошибки в этом задании уже максимальный (−'+PM+').':' −'+PW+' очк.'}
+function bad(m,nc){if($('#ex'))T.x=$('#ex').value;if(!nc)S.wr[S.i]=(S.wr[S.i]||0)+1;T.f=m+(nc?'':pen());T.fc='no';T.m='';T.fx='no';draw()}
+function good(){S.sc[S.i]=Math.max(10,100-10*(S.hn[S.i]||0)-Math.min(PW*(S.wr[S.i]||0),PM));S.dn[S.i]=true;T.m='';T.f='';T.an=1;T.fx='ok';var c=$('.cd');if(c){var r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+Math.min(r.height/2,220),45,['#3ddc84','#2de2cf','#fff'])}draw()}
+function chk(){var k=K[S.i];
+if(k.t=='n'&&!$('#a').value.trim())return bad('Введи ответ.',1);
+if(k.t=='n'&&k.fa){var q=function(x){return x.toUpperCase().replace(/\s/g,'').replace(/[АВСЕ]/g,function(c){return'ABCE'['АВСЕ'.indexOf(c)]})};return k.fa.some(function(a){return q(a)==q($('#a').value)})?good():bad('Формула не подходит. Проверь ссылки на ячейки, скобки и знак «=».')}
+if(k.t=='n'){var v=parseFloat($('#a').value.replace('%','').replace(/\s/g,'').replace(',','.'));Math.abs(v-k.a)<.01?good():bad('Не сходится. Проверь формулу и единицы.')}
+if(k.t=='r'){var n=k.q.length,c=T.r.filter(function(x,i){return x==i}).length;return c==n?good():bad('На своих местах '+c+' из '+n+'. Переставь остальные плашки.')}
+if(k.t=='o'&&!T.p.length)return bad('Сначала собери порядок из блоков.',1);
+if(k.t=='o')T.p.map(function(j){return k.p[j]}).join('|')==k.q.join('|')?good():bad('Порядок неверный или есть лишний блок.');
+if(k.t=='a'){if(T.s<0)return bad('Выбери утверждение.',1);if($('#ex').value.trim().length<20)return bad('Объяснение короче 20 символов.',1);T.s==k.b?good():bad('Это утверждение верное. Ищи дальше.')}}
+function add(j){T.p.push(j);draw()}function rem(j){T.p.splice(j,1);draw()}
+function line(j){T.l=j;if(j!=K[S.i].b){S.wr[S.i]=(S.wr[S.i]||0)+1;T.f='В этой строке ошибки нет.'+pen();T.fc='no'}else T.f='';draw()}
+function fix(j){j==K[S.i].r?good():bad('Это исправление не решает проблему.')}
+function opt(j){j==K[S.i].r?good():bad('Неверно. Подумай ещё.')}
+function aud(j){T.x=$('#ex')?$('#ex').value:'';T.s=j;draw()}
+function cert(){var F=fin(S.sc),n=tot(),ok=S.dn.filter(function(x,j){return S.sc[j]>0}).length,hs=S.hn.reduce(function(a,b){return a+(b||0)},0),is=myIS(),r=rk(F.p),dt=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}),no=100000+Math.floor(Math.random()*900000);
+$('#gm').innerHTML='<div class="cert"><div class="lb">ОРБИТАЛЬНАЯ СТАНЦИЯ · БОРТОВОЙ КОМПЬЮТЕР ШТУРМАН</div><h2>СЕРТИФИКАТ</h2><div>Настоящим подтверждается, что</div><div class="nm">'+esc(S.n)+'</div><div>прошёл(ла) обучение по протоколу наставника (ПЗ №14, анализ «что-если») и получил(а) звание</div><div class="rk">'+r+'</div><div class="st"><span>ИС: <b>'+is+'/100</b></span><span>Баллы: <b>'+n+'</b></span><span>Решено: <b>'+ok+'/18</b></span></div><div class="ft"><span>Дата: '+dt+' г.<br>№ ШТ-'+no+'</span><span>«Протокол Наставника»<br>ИИ, который не решает за тебя</span><i class="seal"></i></div></div><p style="text-align:center;color:var(--mut)">Сделайте скриншот сертификата и отправьте преподавателю.</p>'+sendBlock()+'<div class="ct" style="justify-content:center"><button class="b" onclick="location.reload()">Пройти заново</button></div>';drawQ('rq',rlink());$('#sc').textContent=S.n+' · '+n+' очк.';[0,350,800].forEach(function(t,j){setTimeout(function(){burst(innerWidth*(.2+.3*j),innerHeight*.3,80,['#f5c542','#fff','#2de2cf'])},t)})}
+
+var cv=document.createElement('canvas'),cx=cv.getContext('2d'),P=[],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;cv.id='fx';document.body.appendChild(cv);
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(x,y,n,c){if(RM)return;for(var i=0;i<n;i++){var a=Math.random()*6.28,v=2+Math.random()*6;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:60+Math.random()*40,c:c[i%c.length]})}}
+(function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.vx*=.99;p.l--;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,4,4)});requestAnimationFrame(lp)})();
+function ty(el,t){if(!el)return;if(RM)return;var i=0;el.className='ty';(function s(){el.textContent=t.slice(0,i++);if(i<=t.length)setTimeout(s,14);else el.className=''})()}
+addEventListener('pointermove',function(e){var r=document.documentElement.style;r.setProperty('--px',(e.clientX/innerWidth-.5)*14);r.setProperty('--py',(e.clientY/innerHeight-.5)*10)});
+
+function nu(){for(var j=0;j<K.length;j++)if(!S.dn[j])return j;return -1}
+function go2(i){S.rv=0;go(i)}function rev(i){S.rv=1;go(i)}
+function nxt(){var i=S.i;if(S.rv||(i%3==2&&i<K.length-1)){if(!S.rv&&!S.ul)TW=(i/3|0)+1;return menu()}i==K.length-1?cert():go(i+1)}
+function pgs(){$('#pg').innerHTML='<div class="lb">СИСТЕМЫ СТАНЦИИ: '+S.dn.filter(Boolean).length+'/18 ВОССТАНОВЛЕНО</div><div class="pg">'+K.map(function(_,j){return'<i class="'+(S.dn[j]?(S.sc[j]?'on':'sk'):'')+'"></i>'}).join('')+'</div>'}
+function menu(){S.rv=0;var u=nu(),tx=u<0?'Все сектора восстановлены. Получай сертификат.':u%3==0&&u>0?(TW>0?'Блок завершён. Смотри: лёд на следующем секторе начинает таять…':'Блок завершён. Можно пересмотреть пройденное или лететь дальше.'):'Журнал станции. Пройденные задания можно открыть и пересмотреть.';
+var h='<div class="mn"><i class="orb"><b></b></i><div><small>ШТУРМАН · НАСТАВНИК</small><span id="mt">'+tx+'</span></div></div><div class="ct" style="margin:0 0 6px"><button class="b p" onclick="'+(u<0?'cert()">Получить сертификат':'go2('+u+')">'+(u==0?'Начать миссию':u%3==0?'Следующий блок →':'Продолжить'))+'</button></div>';
+h+=ulSw()+'<div id="mc">'+secCards()+'</div>';
+$('#gm').innerHTML=h;pgs();$('#sc').textContent=S.n+' · '+tot()+' очк.';scrollTo(0,0);ty($('#mt'),tx);if(TW>0)melt()}
+
+function ind(d,sc,h){return d?(sc===0?0:Math.max(0,100-25*(h||0))):null}
+function avg(a){var v=a.filter(function(x){return x!=null});return v.length?Math.round(v.reduce(function(p,c){return p+c},0)/v.length):0}
+function rk(i){return i<30?'Кадет':i<55?'Штурман-стажёр':i<75?'Капитан анализа':i<90?'Командор':'Адмирал сценариев'}
+function myInd(){return K.map(function(_,j){return ind(S.dn[j],S.sc[j],S.hn[j])})}
+function myIS(){return avg(myInd())}
+var NV=[['g','Станция'],['j','Бортовой журнал'],['m','Методика'],['t','Преподавателю']];
+function nav(){$('#nv').innerHTML=NV.filter(function(x){return!(J&&x[0]=='t')}).map(function(x){return'<button class="nb'+(V==x[0]?' on':'')+'" onclick="view(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
+function view(v){V=v;['st','gm','jr','me','tc'].forEach(function(x){$('#'+x).hidden=true});$('#pg').hidden=!S.n||v!='g';
+if(v=='g')$(S.n?'#gm':'#st').hidden=false;else{$('#'+{j:'jr',m:'me',t:'tc'}[v]).hidden=false;({j:jour,m:meth,t:teach})[v]()}nav();scrollTo(0,0)}
+function radar(v){var n=v.length,R=70,pt=function(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return[150+Math.cos(a)*R*r,125+Math.sin(a)*R*r]},g='',ix=[];for(var q=0;q<n;q++)ix.push(q);
+[.25,.5,.75,1].forEach(function(r){g+='<polygon points="'+ix.map(function(i){return pt(i,r).join(',')}).join(' ')+'" fill="none" stroke="var(--ln)"/>'});
+ix.forEach(function(i){var p=pt(i,1);g+='<line x1="150" y1="125" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--ln)"/>'});
+g+='<polygon points="'+v.map(function(x,i){return pt(i,x/100).join(',')}).join(' ')+'" fill="rgba(45,226,207,.25)" stroke="var(--ac)" stroke-width="2"/>';
+SEC.forEach(function(c,i){var p=pt(i,1.3),co=Math.cos(-Math.PI/2+i*2*Math.PI/n);g+='<text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="'+(co>.3?'start':co<-.3?'end':'middle')+'" fill="var(--ink)" font-size="11">'+c.n+' '+v[i]+'</text>'});
+return'<svg viewBox="-40 -5 380 260" style="width:100%;max-width:400px;display:block;margin:auto">'+g+'</svg>'}
+function sm(a){return a.reduce(function(p,c){return p+(c||0)},0)}
+function jour(){var I=myInd(),is=avg(I),h=finCard(fin(S.sc))+'<div class="cd" style="text-align:center"><div class="lb">ИНДЕКС САМОСТОЯТЕЛЬНОСТИ (ИС)</div><div><span class="is">'+is+'</span><span style="font-size:1.6rem;color:var(--mut)">/100</span></div><p style="color:var(--mut);margin:0">Среднее по решённым и пропущенным заданиям: 100 без подсказок, 0 при подсказке четвёртого уровня или пропуске.</p></div>';
+h+='<div class="cd sc2"><div class="lb">КОМПЕТЕНЦИИ · САМОСТОЯТЕЛЬНОСТЬ ПО СЕКТОРАМ</div>'+radar(SEC.map(function(_,i){return avg(I.slice(3*i,3*i+3))}))+'</div>';
+h+='<div class="cd sc2"><div class="lb">ИСПОЛЬЗОВАНИЕ ПОДСКАЗОК</div>'+K.map(function(k,j){var n=S.hn[j]||0;return'<div class="hr"><span>'+(S.dn[j]?(S.sc[j]?'✓ ':'– '):'· ')+k.ti+'</span><span class="pp">'+[0,1,2,3].map(function(x){return'<i class="'+(x<n?'on':'')+'"></i>'}).join('')+'</span></div>'}).join('')+'<p style="color:var(--mut);margin:8px 0 0">Подсказок всего: '+sm(S.hn)+' · ошибочных ответов: '+sm(S.wr)+'</p></div>'+sendBlock();
+$('#jr').innerHTML=h;drawQ('rq',rlink())}
+function meth(){$('#me').innerHTML='<div class="cd me"><div class="lb">МЕТОДИКА · ПРОТОКОЛ НАСТАВНИКА</div><h2>Как считаются баллы</h2><ul><li>Решил сам — 100 очков. Каждая подсказка снимает 10, каждая ошибка тоже 10, но все ошибки в задании вместе снимают не больше 50, а решённое задание даёт минимум 10 очков. Пропуск — 0.</li><li>Подсказки идут по ступеням: вопрос, фокус, аналог, каркас. Кнопка «Дай готовый ответ» ответа не выдаёт, а открывает следующую подсказку.</li><li>Индекс самостоятельности (ИС) считается иначе: 100 без подсказок, минус 25 за каждую ступень, 0 при четвёртой ступени или пропуске.</li><li>Итог: сумма баллов за все 18 заданий из 1800 возможных, в процентах. Оценка: 5 — от 90 %, 4 — от 75 %, 3 — от 60 %, иначе 2. Звание зависит от процента: Кадет, Штурман-стажёр (от 30), Капитан анализа (от 55), Командор (от 75), Адмирал сценариев (от 90).</li><li>Трудными заданиями считаются те, где использованы 3 и более подсказок или был пропуск.</li></ul><h2>Тема</h2><p>ПЗ №14: подбор параметра, диспетчер сценариев, таблица данных, финансовые расчёты в MS Excel. 6 секторов, 18 заданий.</p></div>'}
+function tcode(){var c=LS.g('sh_code');if(!c){c=Math.random().toString(36).slice(2,10);LS.s('sh_code',c)}return c}
+function res(){try{return JSON.parse(LS.g('sh_res')||'[]')}catch(e){return[]}}
+function parse(c){var p=String(c).trim().split('|');if(p.length<6)return null;return{j:p[0],n:p[1],g:p[2],s:p[3].split(',').map(function(x){return x===''?null:+x}),h:p[4].split(',').map(function(x){return+x||0}),t:parseInt(p[5],36)||0}}
+function imp(c){var r=parse(c);if(!r)return'Код не распознан.';var a=res().filter(function(x){return!(x.j==r.j&&x.n==r.n&&x.g==r.g)});a.push(r);LS.s('sh_res',JSON.stringify(a));return'Добавлен результат: '+r.n}
+function addc(){var v=$('#ic').value.trim(),m=v.match(/[?&]r=([^&\s]+)/);if(m)v=decodeURIComponent(m[1]);teach(imp(v))}
+function rcode(){var f=function(a){return K.map(function(_,j){return a[j]==null?'':a[j]}).join(',')};return[J,S.n,S.g||''].map(function(x){return String(x).replace(/[|]/g,'')}).concat([f(S.sc),f(S.hn),Date.now().toString(36)]).join('|')}
+function rlink(){return location.href.split(/[?#]/)[0]+'?r='+encodeURIComponent(rcode())}
+function drawQ(id,t){var e=$('#'+id);if(!e)return;e.innerHTML='';try{new QRCode(e,{text:t,width:190,height:190,colorDark:'#04121a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(x){e.textContent='QR недоступен, скопируйте ссылку ниже'}}
+function sendBlock(){if(!S.n)return'';return'<div class="cd sc2"><div class="lb">РЕЗУЛЬТАТ ДЛЯ ПРЕПОДАВАТЕЛЯ</div><p>Преподаватель сканирует этот QR-код камерой телефона, и ваш результат появляется в его кабинете.</p><div class="qrb" id="rq"></div><input readonly style="max-width:none" value="'+esc(rlink())+'" onclick="this.select()" aria-label="Ссылка с результатом"></div>'}
+function regForm(msg){$('#tc').innerHTML='<div class="cd"><div class="lb">КАБИНЕТ ПРЕПОДАВАТЕЛЯ</div><h2>Регистрация преподавателя</h2><p>Зарегистрируйтесь, чтобы получить QR-код и ссылку для группы. Студенты проходят тест по вашей ссылке, а их результаты приходят к вам в таблицу.</p>'+(msg?'<p class="f ok">'+esc(msg)+'</p>':'')+'<label class="lb" for="tn3">ФИО ПРЕПОДАВАТЕЛЯ</label><br><input id="tn3" placeholder="Фамилия Имя Отчество" maxlength="60" style="max-width:none" onkeydown="if(event.key==\'Enter\')treg()"><p id="te" class="f no" style="margin:6px 0 0"></p><div class="ct"><button class="b p" onclick="treg()">Зарегистрироваться</button></div></div>'}
+function treg(){var v=$('#tn3').value.trim();if(v.length<5){$('#te').textContent='Введите ФИО полностью.';return}LS.s('sh_tn',v);LS.s('sh_reg','1');tcode();teach()}
+function tout(){LS.s('sh_reg','');teach()}
+function shl(){var u=$('#jl').value;if(navigator.share)navigator.share({title:'ШТУРМАН · ПЗ 14',url:u}).catch(function(){});else{$('#jl').select();try{document.execCommand('copy')}catch(e){}}}
+function teach(msg){if(!LS.g('sh_reg'))return regForm(msg);var code=tcode(),bs=LS.g('sh_base')||location.href.split(/[?#]/)[0],tn=LS.g('sh_tn')||'',link=bs+'?join='+code+(tn?'&t='+encodeURIComponent(tn):''),R=res().sort(function(a,b){return b.t-a.t});
+var h='<div class="cd"><div class="lb" style="color:#3ddc84">КАБИНЕТ ПРЕПОДАВАТЕЛЯ · КОД ГРУППЫ '+code+'</div><h2>Как подключить группу</h2><p>Вы зарегистрированы как <b>'+esc(tn)+'</b>. Покажите группе этот QR-код или отправьте ссылку под ним: на стартовом экране студенты увидят ваше имя. Студент сканирует его, вводит фамилию, имя и группу и проходит игру. Закончив, он показывает вам QR-код своего результата: сканируйте его камерой, и результат появится в таблице ниже. Студенты, открывшие игру по этой ссылке или QR-коду, не видят кнопку «Дай готовый ответ»: она доступна только при открытии игры по обычному адресу, без «?join=» в конце.</p>'+(/^https?:/.test(bs)?'':'<p class="f no">Игра открыта не по интернет-адресу, студенты не смогут открыть такую ссылку. Загрузите файл на хостинг и откройте игру по его адресу.</p>')+'<label class="lb" for="tn2">ФИО ПРЕПОДАВАТЕЛЯ</label><br><input id="tn2" style="max-width:none" value="'+esc(tn)+'" onchange="LS.s(\'sh_tn\',this.value.trim());teach()"><br><label class="lb" for="bu">АДРЕС ИГРЫ (ПУБЛИЧНЫЙ)</label><br><input id="bu" style="max-width:none" value="'+esc(bs)+'" onchange="LS.s(\'sh_base\',this.value.trim());teach()"><br><div class="qrb" id="jq"></div><input readonly style="max-width:none" value="'+esc(link)+'" id="jl" onclick="this.select()" aria-label="Ссылка для группы"><div class="ct"><button class="b p" onclick="shl()">Поделиться ссылкой</button><button class="b" onclick="tout()">Выйти из кабинета</button></div></div>';
+h+='<div class="cd sc2"><div class="lb">РЕЗУЛЬТАТЫ · '+R.length+'</div>'+(msg?'<p class="f ok">'+esc(msg)+'</p>':'')+(R.length?'<div class="ov"><table class="sh"><tr><th>Студент</th><th>Группа</th><th>ИС</th><th>Баллы</th><th>Оценка</th><th>Подск.</th><th>Трудные задания</th></tr>'+R.map(function(r){var I=K.map(function(_,j){return ind(r.s[j]!=null,r.s[j],r.h[j])}),hd=K.filter(function(_,j){return r.s[j]===0||r.h[j]>=3}).map(function(k){return k.ti});return'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.g)+'</td><td>'+avg(I)+'</td><td>'+sm(r.s)+' ('+fin(r.s).p+'%)</td><td>'+fin(r.s).g+'</td><td>'+sm(r.h)+'</td><td style="white-space:normal">'+esc(hd.join(', ')||'—')+'</td></tr>'}).join('')+'</table></div>':'<p style="color:var(--mut)">Пока пусто.</p>')+'<textarea id="ic" placeholder="Вставьте ссылку или код результата" aria-label="Код результата"></textarea><div class="ct"><button class="b p" onclick="addc()">Добавить</button><button class="b r" onclick="LS.s(\'sh_res\',\'[]\');teach()">Очистить список</button></div></div>';
+h+='<details class="cd sc2"><summary>Список заданий (только чтение)</summary>'+K.map(function(k,j){return'<p><b>'+(j+1)+'. '+k.ti+'.</b> '+k.tx+' <i style="color:var(--mut)">'+k.w+'</i></p>'}).join('')+'</details>';
+$('#tc').innerHTML=h;drawQ('jq',link)}
+nav();if(J)$('#jn').textContent='ПОДКЛЮЧЕНИЕ К ГРУППЕ · КОД '+J;
+if(Q.get('r')){var im=imp(Q.get('r'));view('t');teach(im)}
+
+var SX=[['A','Машинный зал','Расстановка шагов'],['B','Склад запчастей','Конструктор действий'],['C','Узел связи','Выбор ответа'],['D','Бортовая касса','Ввод ответа и формул'],['E','Расчётный отсек','Поиск ошибки'],['F','Командная рубка','Аудит ИИ']];
+function secCards(){var u=nu(),on=!!S.n,chip=function(j){var d=S.dn[j];return'<button class="b'+(d?' on':'')+'" '+(!d&&j!=u&&!S.ul?'disabled ':'')+'onclick="'+(d?'rev('+j+')':'go2('+j+')')+'">'+(d?(S.sc[j]?'✓ ':'– '):j==u?'▶ ':'· ')+K[j].ti+'</button>'};
+return SEC.map(function(c,g){var ids=[3*g,3*g+1,3*g+2],dn=ids.filter(function(j){return S.dn[j]}).length,I=ids.map(function(j){return ind(S.dn[j],S.sc[j],S.hn[j])}),lk=(!S.ul&&g>0&&!S.dn[3*g-1])||g===TW,st=lk?'ЗАМОРОЖЕН ❄':dn==3?'ПРОЙДЕН':dn?'В РАБОТЕ':'ДОСТУПЕН';
+return'<div data-g="'+g+'" class="cd sc2 scd'+(lk?' lk':'')+(S.ul&&TH&&g>0&&!S.dn[3*g-1]||g===FZ?' thaw':'')+'">'+(lk?'<i class="ice"><b class="wv"></b></i><i class="glc"><b class="gb a"></b><b class="gb b"></b><b class="gb c"></b><b class="gb d"></b></i>':'')+'<i class="wm">0'+(g+1)+'</i><div class="lb">СЕКТОР '+SX[g][0]+' · '+SX[g][1].toUpperCase()+'</div><h2>'+c.n.charAt(0)+c.n.slice(1).toLowerCase()+'</h2><p style="margin:0 0 8px;color:var(--mut)">'+SX[g][2]+'</p><div class="lb stl" style="color:'+(st=='ПРОЙДЕН'?'#3ddc84':lk?'#9fd8f5':'var(--gd)')+'">СТАТУС: '+st+'</div>'+(lk?'<div class="swh" style="margin:2px 0 0">Разморозится после сектора '+SX[g-1][0]+'</div>':'')+'<div class="pg">'+ids.map(function(j){return'<i class="'+(S.dn[j]?(S.sc[j]?'on':'sk'):'')+'"></i>'}).join('')+'</div><div class="hr" style="border:0"><span>Прогресс <b>'+dn+'/3</b></span><span>ИС <b>'+(dn?avg(I):'—')+'</b></span></div>'+(on&&!lk?'<div class="bl">'+ids.map(chip).join('')+'</div>':'')+'</div>'}).join('')}
+var TN=Q.get('t')||'';S.ul=Q.get('unlock')=='1';$('#lsw').innerHTML=ulSw();$('#lmap').innerHTML=secCards();if(TN)$('#tn').innerHTML='Преподаватель: <b>'+esc(TN)+'</b>';
+
+(function(){var g=document.createElement('div'),C=['#ff6b6b','#f5c542','#2de2cf','#7db4ff','#7be0a0'],d='M0 2',b='',i,k=0;g.className='gl';g.setAttribute('aria-hidden','true');
+function bulb(i,t){var x=i*64+64*t,y=2*(1-t)*(1-t)+44*(1-t)*t+2*t*t+4;b+='<g style="color:'+C[k%5]+';animation-delay:'+((k*.37)%3).toFixed(2)+'s"><rect x="'+(x-1.5)+'" y="'+(y-6)+'" width="3" height="3" fill="#2a4a63"/><circle cx="'+x+'" cy="'+y+'" r="3.4" fill="currentColor"/></g>';k++}
+for(i=0;i<25;i++){d+=' Q'+(i*64+32)+' 22 '+(i+1)*64+' 2';bulb(i,.3);bulb(i,.7)}
+g.innerHTML='<svg viewBox="0 0 1600 30" width="1600" height="30"><path d="'+d+'" fill="none" stroke="#2a4a63" stroke-width="1.5"/>'+b+'</svg>';document.body.appendChild(g);
+var sc=document.createElement('canvas'),sx=sc.getContext('2d'),F=[];sc.id='sn';sc.setAttribute('aria-hidden','true');document.body.appendChild(sc);
+function sr(){sc.width=innerWidth;sc.height=innerHeight}sr();addEventListener('resize',sr);
+if(!RM)(function sl(t){sx.clearRect(0,0,sc.width,sc.height);var q=Math.max(0,Math.sin(t/7000));
+if(F.length<45&&Math.random()<.1*q)F.push({x:Math.random()*sc.width,y:-6,r:1+Math.random()*1.8,v:.35+Math.random()*.7,p:Math.random()*6.28,a:.25+Math.random()*.3});
+F=F.filter(function(f){return f.y<sc.height+6});
+F.forEach(function(f){f.y+=f.v;f.p+=.02;sx.globalAlpha=f.a;sx.fillStyle='#e8f6ff';sx.beginPath();sx.arc(f.x+Math.sin(f.p)*14,f.y,f.r,0,6.28);sx.fill()});
+requestAnimationFrame(sl)})(0)})();
+
+function ulSw(){return'<label class="swl"><input type="checkbox" role="switch" '+(S.ul?'checked ':'')+'onchange="setUl(this.checked)"><span class="tr"><i></i></span><span>Разблокировать все блоки</span></label><p class="swh">Блоки открываются по порядку, начать со второго нельзя. Переключатель открывает все сразу, например для проверки преподавателем.</p>'}
+var TH=0;
+function setUl(v){S.ul=v;var a=$('#lmap'),b=$('#mc'),rr=function(){if(a)a.innerHTML=secCards();if(b)b.innerHTML=secCards()},
+cs=v?[].slice.call(document.querySelectorAll('.scd.lk')).filter(function(c){return c.offsetParent!==null}):[];
+if(!cs.length){TH=v?1:0;rr();TH=0;return}
+cs.forEach(function(c,k){setTimeout(function(){c.classList.add('melting');var l=c.querySelector('.stl');if(l)l.textContent='СТАТУС: РАЗМОРАЖИВАЕТСЯ… 💧'},k*350)});
+setTimeout(function(){if(!S.ul)return;TH=1;rr();TH=0;[].slice.call(document.querySelectorAll('.scd.thaw')).forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)burst(r.left+r.width/2,r.top+r.height/2,30,['#9fd8f5','#ffffff','#2de2cf'])})},cs.length*350+1500)}
+
+var TW=-1,FZ=-1;
+function melt(){var g=TW,c=document.querySelector('#mc [data-g="'+g+'"]');if(!c){TW=-1;return}
+setTimeout(function(){c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},500);
+setTimeout(function(){c.classList.add('melting');var l=c.querySelector('.stl');if(l)l.textContent='СТАТУС: РАЗМОРАЖИВАЕТСЯ… 💧'},1400);
+setTimeout(function(){TW=-1;FZ=g;var m=$('#mc');if(m)m.innerHTML=secCards();FZ=-1;var n=document.querySelector('#mc [data-g="'+g+'"]');if(n){var r=n.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,50,['#9fd8f5','#ffffff','#2de2cf'])}},3000)}
+</script></body></html>
